@@ -165,6 +165,7 @@ definitions: -/
 
 inductive RGB : Type where
   | mk : ℕ → ℕ → ℕ → RGB
+  deriving DecidableEq
 
 def RGB.red : RGB → ℕ
   | RGB.mk r _ _ => r
@@ -174,6 +175,18 @@ def RGB.green : RGB → ℕ
 
 def RGB.blue : RGB → ℕ
   | RGB.mk _ _ b => b
+
+def pureRed' : RGB :=
+  RGB.mk 0xff 0x00 0x00
+
+def pureRed'' : RGB :=
+  RGB.mk 0xff 0x00 0x00
+
+#eval pureRed' = pureRed''
+
+opaque p : Prop
+opaque q : Prop
+#check p = q
 
 end RGB_as_inductive
 
